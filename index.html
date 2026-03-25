@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Calculator by Nafis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+            background:linear-gradient(to right, #ff758c, #ff7eb3);
+            color:white;
+            margin:20px;
+        }
+        input{
+            padding:12px;
+            margin:10px;
+            font-size:16px;
+            border:none;
+            border-radius:6px;
+            width:80%;
+            max-width:300px;
+        }
+        button{
+            padding:12px 25px;
+            font-size:18px;
+            background:white;
+            color:#ff4d6d;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            margin:5px;
+        }
+        button:hover{
+            background:#ffe0e6;
+        }
+        #result{
+            margin-top:25px;
+            font-size:28px;
+            min-height:80px;
+        }
+        .heart{
+            font-size:60px;
+            animation: beat 1s infinite;
+        }
+        @keyframes beat{
+            0%{transform:scale(1);}
+            50%{transform:scale(1.3);}
+            100%{transform:scale(1);}
+        }
+        @media(max-width:500px){
+            input{width:90%;}
+            #result{font-size:22px;}
+        }
+    </style>
+</head>
+<body>
+
+<h1>❤️ Love Calculator by Nafis ❤️</h1>
+
+<input type="text" id="name1" placeholder="Your Name">
+<br>
+<input type="text" id="name2" placeholder="Crush Name">
+<br>
+<button onclick="calculateLove()">Calculate Love</button>
+<button onclick="downloadResult()">Download Result</button>
+
+<div id="result"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+function calculateLove(){
+    let name1 = document.getElementById("name1").value.trim().toLowerCase();
+    let name2 = document.getElementById("name2").value.trim().toLowerCase();
+
+    if(name1 === "" || name2 === ""){
+        alert("Enter both names!");
+        return;
+    }
+
+    let love = 0;
+    let message = "";
+
+    // Special name rules
+    let special = false;
+    if( (name1 === "saion" && name2 === "anisha") ||
+        (name1 === "anisha" && name2 === "saion") ||
+        (name1 === "atik" && name2 === "khadija") ||
+        (name1 === "khadija" && name2 === "atik") ||
+        (name1 === "abid") ){
+        special = true;
+        document.getElementById("result").innerHTML = "<strong>আপনার GF নাই 😅</strong>";
+    }
+
+    // Calculate love
+    let combined = name1 + name2;
+    for(let i=0;i<combined.length;i++){
+        love += combined.charCodeAt(i);
+    }
+    love = love % 101;
+
+    if(love > 80){ message = "Perfect Couple ❤️"; }
+    else if(love > 60){ message = "Love is Strong 💖"; }
+    else if(love > 40){ message = "Good Match 😊"; }
+    else{ message = "Friend Zone 😅"; }
+
+    if(special){
+        setTimeout(()=>{
+            document.getElementById("result").innerHTML +=
+                "<br><div class='heart'>❤️</div>" +
+                "<strong>" + capitalize(name1) + " ❤️ " + capitalize(name2) + "</strong><br>" +
+                "Love: " + love + "%<br>" + message;
+        }, 1500); // 1.5 sec delay
+    } else {
+        document.getElementById("result").innerHTML =
+            "<div class='heart'>❤️</div>" +
+            "<strong>" + capitalize(name1) + " ❤️ " + capitalize(name2) + "</strong><br>" +
+            "Love: " + love + "%<br>" + message;
+    }
+}
+
+// Capitalize first letter
+function capitalize(str){
+    if(str.length === 0) return str;
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+// Download result as image
+function downloadResult(){
+    let resultDiv = document.getElementById("result");
+    html2canvas(resultDiv).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "love_result.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
